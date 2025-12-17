@@ -14,15 +14,19 @@ import {
   Star,
   UserPlus,
   Calendar,
-  CheckCircle2
+  CheckCircle2,
+  BarChart3,
+  Activity,
+  ArrowUpRight,
+  ArrowDownRight
 } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { AnimatedCardWrapper } from "@/components/ui/animated-card";
 import { StatusBadge } from "@/components/ui/status-badge";
+import { TenantGrowthChart } from "./TenantGrowthChart";
+import { PlanDistributionChart } from "./PlanDistributionChart";
 import { mockDashboardData } from "./dashboard.mock";
-import { pricingPlans } from "../plans/plan.mock";
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -40,9 +44,20 @@ const itemVariants = {
 };
 
 export function DashboardPage() {
-  const { stats, tenantsByPlan, recentTenants, recentActivity } = mockDashboardData;
+  const { stats, tenantsByPlan, recentTenants, recentActivity, tenantGrowthData } = mockDashboardData;
 
-  const statCards = [
+  type ChangeType = "positive" | "negative" | "neutral";
+
+  const statCards: Array<{
+    title: string;
+    value: number;
+    icon: any;
+    color: string;
+    bgColor: string;
+    change: string;
+    changeType: ChangeType;
+    description: string;
+  }> = [
     {
       title: "Total Tenants",
       value: stats.totalTenants,
@@ -50,7 +65,8 @@ export function DashboardPage() {
       color: "text-blue-600",
       bgColor: "bg-blue-50",
       change: "+12%",
-      changeType: "positive" as const,
+      changeType: "positive",
+      description: "Active subscriptions"
     },
     {
       title: "Active Tenants",
@@ -59,7 +75,8 @@ export function DashboardPage() {
       color: "text-green-600",
       bgColor: "bg-green-50",
       change: "+8%",
-      changeType: "positive" as const,
+      changeType: "positive",
+      description: "Currently active"
     },
     {
       title: "Total Modules",
@@ -68,7 +85,8 @@ export function DashboardPage() {
       color: "text-purple-600",
       bgColor: "bg-purple-50",
       change: "+2",
-      changeType: "neutral" as const,
+      changeType: "neutral",
+      description: "Available modules"
     },
     {
       title: "Active Plans",
@@ -77,220 +95,278 @@ export function DashboardPage() {
       color: "text-orange-600",
       bgColor: "bg-orange-50",
       change: "4/4",
-      changeType: "neutral" as const,
+      changeType: "neutral",
+      description: "Subscription plans"
     },
   ];
 
   return (
-    <div className="p-6 space-y-6">
-      {/* Page Header */}
-      <motion.div
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-      >
-        <h1 className="text-3xl font-bold text-gray-900">Dashboard</h1>
-        <p className="text-gray-600 mt-2">
-          Overview of your multi-tenant management system
-        </p>
-      </motion.div>
+    <div className="min-h-screen bg-gray-50">
+      <div className="p-6 space-y-8">
+        {/* Enhanced Page Header with KPIs */}
+        <motion.div
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6 }}
+          className="bg-white rounded-xl shadow-sm border border-gray-200 p-8"
+        >
+          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+            <div>
+              <h1 className="text-4xl font-bold text-gray-900 mb-2">Analytics Dashboard</h1>
+              <p className="text-lg text-gray-600 mb-4">
+                Comprehensive overview of your multi-tenant management system
+              </p>
+              <div className="flex flex-wrap gap-4 text-sm">
+                <div className="flex items-center gap-2">
+                  <div className="w-3 h-3 bg-green-500 rounded-full"></div>
+                  <span className="text-gray-700">System Health: <span className="font-semibold text-green-600">Excellent</span></span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Activity className="w-4 h-4 text-blue-500" />
+                  <span className="text-gray-700">Last Updated: <span className="font-semibold">2 minutes ago</span></span>
+                </div>
+              </div>
+            </div>
+            <div className="flex flex-col gap-4">
+              <div className="text-right">
+                <div className="text-3xl font-bold text-gray-900">{stats.totalTenants}</div>
+                <div className="text-sm text-gray-600">Total Tenants</div>
+              </div>
+              <div className="flex gap-2">
+                <Button variant="outline" size="sm" className="shadow-sm">
+                  <BarChart3 className="w-4 h-4 mr-2" />
+                  Export Report
+                </Button>
+                <Button size="sm" className="shadow-sm">
+                  <Activity className="w-4 h-4 mr-2" />
+                  View Live Data
+                </Button>
+              </div>
+            </div>
+          </div>
+        </motion.div>
 
-      {/* Stats Grid */}
-      <motion.div
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
-        className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
-      >
-        {statCards.map((stat, index) => {
-          const Icon = stat.icon;
-          return (
-            <AnimatedCardWrapper
-              key={stat.title}
-              delay={index * 0.1}
-              className="relative overflow-hidden"
-            >
-              <Card>
-                <CardContent className="p-6">
-                  <div className="flex items-center justify-between">
+        {/* Enhanced Stats Grid */}
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          animate="visible"
+          className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6"
+        >
+          {statCards.map((stat, index) => {
+            const Icon = stat.icon;
+            return (
+              <motion.div
+                key={stat.title}
+                variants={itemVariants}
+                transition={{ delay: index * 0.1 }}
+                className="group"
+              >
+                <Card className="h-full bg-white hover:shadow-lg transition-all duration-300 border border-gray-200 hover:border-gray-300 rounded-xl overflow-hidden">
+                  <CardContent className="p-6">
+                    <div className="flex items-center justify-between mb-4">
+                      <div className={`p-3 rounded-xl ${stat.bgColor} group-hover:scale-110 transition-transform duration-300`}>
+                        <Icon className={`w-6 h-6 ${stat.color}`} />
+                      </div>
+                      <div className={`flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium ${
+                        stat.changeType === 'positive'
+                          ? 'bg-green-100 text-green-700'
+                          : stat.changeType === 'negative'
+                          ? 'bg-red-100 text-red-700'
+                          : 'bg-gray-100 text-gray-700'
+                      }`}>
+                        {stat.changeType === 'positive' ? (
+                          <ArrowUpRight className="w-3 h-3" />
+                        ) : stat.changeType === 'negative' ? (
+                          <ArrowDownRight className="w-3 h-3" />
+                        ) : null}
+                        {stat.change}
+                      </div>
+                    </div>
                     <div>
-                      <p className="text-sm font-medium text-gray-600">
-                        {stat.title}
-                      </p>
-                      <p className="text-3xl font-bold text-gray-900 mt-1">
+                      <p className="text-3xl font-bold text-gray-900 mb-1">
                         {stat.value}
                       </p>
-                      <div className="flex items-center mt-2">
-                        <TrendingUp className="w-4 h-4 text-green-500 mr-1" />
-                        <span className="text-sm text-green-600 font-medium">
-                          {stat.change}
-                        </span>
-                        <span className="text-sm text-gray-500 ml-1">
-                          from last month
-                        </span>
-                      </div>
+                      <p className="text-sm font-medium text-gray-900 mb-1">
+                        {stat.title}
+                      </p>
+                      <p className="text-xs text-gray-600">
+                        {stat.description}
+                      </p>
                     </div>
-                    <div className={`p-3 rounded-lg ${stat.bgColor}`}>
-                      <Icon className={`w-6 h-6 ${stat.color}`} />
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            </AnimatedCardWrapper>
-          );
-        })}
-      </motion.div>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            );
+          })}
+        </motion.div>
 
-      {/* Main Content Grid - Plans Analytics & Recent Tenants */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, delay: 0.4 }}
-        className="grid grid-cols-1 lg:grid-cols-2 gap-6"
-      >
-        {/* Plans Analytics Card */}
-        <AnimatedCardWrapper title="Plans Analytics" delay={0.5}>
-          <Card className="h-full">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <TrendingUp className="w-5 h-5 text-blue-600" />
-                Subscription Overview
-              </CardTitle>
-            </CardHeader>
-            <CardContent className="space-y-6">
-              {pricingPlans.slice(0, 3).map((plan, index) => {
-                const colors = [
-                  { bg: "bg-purple-50", border: "border-purple-200", text: "text-purple-700", icon: Crown },
-                  { bg: "bg-blue-50", border: "border-blue-200", text: "text-blue-700", icon: Zap },
-                  { bg: "bg-green-50", border: "border-green-200", text: "text-green-700", icon: Star }
-                ];
-                const colorScheme = colors[index] || colors[0];
-                const IconComponent = colorScheme.icon;
+        {/* Analytics Charts Section */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.4 }}
+          className="grid grid-cols-1 xl:grid-cols-2 gap-8"
+        >
+          {/* Tenant Growth Chart */}
+          <motion.div
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6, delay: 0.5 }}
+          >
+            <TenantGrowthChart data={tenantGrowthData} />
+          </motion.div>
 
-                // Mock data for demonstration
-                const usagePercentage = Math.floor(Math.random() * 40) + 60; // 60-100%
-                const activeUsers = Math.floor(Math.random() * 50) + 10; // 10-60 users
-                const totalCapacity = 100; // Mock capacity
+          {/* Plan Distribution Chart */}
+          <motion.div
+            initial={{ opacity: 0, x: 20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.6, delay: 0.6 }}
+          >
+            <PlanDistributionChart data={tenantsByPlan} />
+          </motion.div>
+        </motion.div>
 
-                return (
-                  <motion.div
-                    key={plan.id}
-                    initial={{ opacity: 0, x: -20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.6 + index * 0.1 }}
-                    className={`p-4 rounded-lg border-2 ${colorScheme.bg} ${colorScheme.border} hover:shadow-md transition-shadow`}
-                  >
-                    <div className="flex items-center justify-between mb-3">
-                      <div className="flex items-center gap-2">
-                        <IconComponent className={`w-5 h-5 ${colorScheme.text}`} />
-                        <h4 className={`font-semibold ${colorScheme.text}`}>{plan.name}</h4>
+        {/* Enhanced Content Grid */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.7 }}
+          className="grid grid-cols-1 xl:grid-cols-3 gap-8"
+        >
+          {/* Recent Tenants Card - Enhanced */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.8 }}
+            className="xl:col-span-2"
+          >
+            <Card className="h-full bg-white shadow-sm border border-gray-200 rounded-xl">
+              <CardHeader className="pb-4">
+                <CardTitle className="text-xl font-semibold text-gray-900 flex items-center gap-2">
+                  <UserPlus className="w-6 h-6 text-green-600" />
+                  Recent Tenant Registrations
+                </CardTitle>
+                <p className="text-sm text-gray-600">Latest tenant onboarding activity</p>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4 max-h-96 overflow-y-auto">
+                  {recentTenants.slice(0, 6).map((tenant, index) => (
+                    <motion.div
+                      key={tenant.id}
+                      initial={{ opacity: 0, x: -20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.9 + index * 0.1 }}
+                      className="flex items-center justify-between p-4 bg-gradient-to-r from-gray-50 to-white rounded-xl border border-gray-100 hover:shadow-md hover:border-gray-200 transition-all duration-200"
+                    >
+                      <div className="flex items-center space-x-4">
+                        <div className="w-12 h-12 bg-gradient-to-br from-blue-500 to-purple-600 rounded-xl flex items-center justify-center shadow-sm">
+                          <Building2 className="w-6 h-6 text-white" />
+                        </div>
+                        <div>
+                          <p className="font-semibold text-gray-900 text-base">{tenant.name}</p>
+                          <div className="flex items-center gap-2 mt-1">
+                            <Badge variant="outline" className="text-xs border-blue-200 text-blue-700 bg-blue-50">
+                              {tenant.plan}
+                            </Badge>
+                            <span className="text-xs text-gray-500">
+                              {tenant.createdAt.toLocaleDateString()}
+                            </span>
+                          </div>
+                        </div>
                       </div>
-                      <Badge variant="outline" className={`${colorScheme.text} border-current`}>
-                        ${plan.monthlyPrice}/mo
-                      </Badge>
-                    </div>
-
-                    <div className="grid grid-cols-2 gap-4 mb-3">
-                      <div className="text-center">
-                        <div className="text-2xl font-bold text-gray-900">{activeUsers}</div>
-                        <div className="text-sm text-gray-600">Active Users</div>
-                      </div>
-                      <div className="text-center">
-                        <div className="text-2xl font-bold text-gray-900">{totalCapacity}</div>
-                        <div className="text-sm text-gray-600">Capacity</div>
-                      </div>
-                    </div>
-
-                    <div className="space-y-2">
-                      <div className="flex justify-between text-sm">
-                        <span className="text-gray-600">Usage</span>
-                        <span className="font-medium">{usagePercentage}%</span>
-                      </div>
-                      <div className="w-full bg-gray-200 rounded-full h-2">
-                        <div
-                          className={`h-2 rounded-full transition-all duration-500 ${
-                            index === 0 ? 'bg-purple-500' :
-                            index === 1 ? 'bg-blue-500' : 'bg-green-500'
-                          }`}
-                          style={{ width: `${usagePercentage}%` }}
-                        ></div>
-                      </div>
-                    </div>
-                  </motion.div>
-                );
-              })}
-            </CardContent>
-          </Card>
-        </AnimatedCardWrapper>
-
-        {/* Recent Tenants Card */}
-        <AnimatedCardWrapper title="Recent Tenants" delay={0.6}>
-          <Card className="h-full">
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2">
-                <UserPlus className="w-5 h-5 text-green-600" />
-                Latest Registrations
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="space-y-3 max-h-96 overflow-y-auto">
-                {recentTenants.slice(0, 8).map((tenant, index) => (
-                  <motion.div
-                    key={tenant.id}
-                    initial={{ opacity: 0, y: 10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.7 + index * 0.05 }}
-                    className="flex items-center justify-between p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
-                  >
-                    <div className="flex items-center space-x-3">
-                      <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full flex items-center justify-center">
-                        <Building2 className="w-5 h-5 text-white" />
-                      </div>
-                      <div>
-                        <p className="font-medium text-gray-900 text-sm">{tenant.name}</p>
-                        <p className="text-xs text-gray-500">{tenant.plan} Plan</p>
-                      </div>
-                    </div>
-                    <div className="flex items-center space-x-2">
-                      <StatusBadge
-                        status={tenant.status as any}
-                        size="sm"
-                        animated={false}
-                      />
-                      <div className="flex space-x-1">
-                        <Button
-                          variant="ghost"
+                      <div className="flex items-center space-x-3">
+                        <StatusBadge
+                          status={tenant.status as any}
                           size="sm"
-                          className="h-8 w-8 p-0 hover:bg-blue-100"
-                          onClick={() => console.log('View tenant:', tenant.id)}
-                        >
-                          <Eye className="w-4 h-4 text-blue-600" />
-                        </Button>
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          className="h-8 w-8 p-0 hover:bg-green-100"
-                          onClick={() => console.log('Edit tenant:', tenant.id)}
-                        >
-                          <Edit className="w-4 h-4 text-green-600" />
-                        </Button>
+                          animated={true}
+                        />
+                        <div className="flex space-x-1">
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            className="h-9 w-9 p-0 hover:bg-blue-100 rounded-lg"
+                            onClick={() => console.log('View tenant:', tenant.id)}
+                          >
+                            <Eye className="w-4 h-4 text-blue-600" />
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            className="h-9 w-9 p-0 hover:bg-green-100 rounded-lg"
+                            onClick={() => console.log('Edit tenant:', tenant.id)}
+                          >
+                            <Edit className="w-4 h-4 text-green-600" />
+                          </Button>
+                        </div>
                       </div>
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
-              {recentTenants.length > 8 && (
-                <div className="mt-4 text-center">
-                  <Button variant="outline" size="sm" className="w-full">
-                    View All Tenants
-                  </Button>
+                    </motion.div>
+                  ))}
                 </div>
-              )}
-            </CardContent>
-          </Card>
-        </AnimatedCardWrapper>
-      </motion.div>
+                {recentTenants.length > 6 && (
+                  <div className="mt-6 text-center">
+                    <Button variant="outline" className="w-full shadow-sm rounded-lg">
+                      View All Tenants ({recentTenants.length})
+                    </Button>
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+          </motion.div>
 
+          {/* Recent Activity Card */}
+          {/* <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.9 }}
+          >
+            <Card className="h-full bg-white shadow-sm border border-gray-200 rounded-xl">
+              <CardHeader className="pb-4">
+                <CardTitle className="text-lg font-semibold text-gray-900 flex items-center gap-2">
+                  <Activity className="w-5 h-5 text-orange-600" />
+                  Recent Activity
+                </CardTitle>
+                <p className="text-sm text-gray-600">Latest system events</p>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4 max-h-96 overflow-y-auto">
+                  {recentActivity.slice(0, 8).map((activity, index) => (
+                    <motion.div
+                      key={activity.id}
+                      initial={{ opacity: 0, y: 10 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 1.0 + index * 0.05 }}
+                      className="flex items-start gap-3 p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
+                    >
+                      <div className="w-8 h-8 bg-white rounded-lg flex items-center justify-center shadow-sm border border-gray-200">
+                        {activity.type === 'tenant_created' && <UserPlus className="w-4 h-4 text-green-600" />}
+                        {activity.type === 'module_assigned' && <Settings className="w-4 h-4 text-blue-600" />}
+                        {activity.type === 'tenant_updated' && <Edit className="w-4 h-4 text-orange-600" />}
+                        {activity.type === 'user_action' && <Users className="w-4 h-4 text-purple-600" />}
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <p className="text-sm font-medium text-gray-900 leading-tight">
+                          {activity.description}
+                        </p>
+                        <p className="text-xs text-gray-500 mt-1">
+                          {activity.timestamp.toLocaleString()}
+                        </p>
+                      </div>
+                    </motion.div>
+                  ))}
+                </div>
+                {recentActivity.length > 8 && (
+                  <div className="mt-4 text-center">
+                    <Button variant="outline" size="sm" className="w-full rounded-lg">
+                      View All Activity
+                    </Button>
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+          </motion.div> */}
+        </motion.div>
+      </div>
     </div>
   );
 }

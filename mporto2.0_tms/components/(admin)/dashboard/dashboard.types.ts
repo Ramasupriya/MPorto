@@ -34,9 +34,16 @@ export interface RecentActivity {
   tenant?: string;
 }
 
+export interface TenantGrowthData {
+  month: string;
+  tenants: number;
+  growth: number;
+}
+
 export interface DashboardData {
   stats: DashboardStats;
   tenantsByPlan: TenantByPlan[];
   recentTenants: RecentTenant[];
   recentActivity: RecentActivity[];
+  tenantGrowthData: TenantGrowthData[];
 }

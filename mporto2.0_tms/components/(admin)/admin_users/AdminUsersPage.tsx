@@ -295,8 +295,8 @@ export function AdminUsersPage() {
             <CardContent className="p-3">
               <div className="flex items-center justify-between">
                 <div>
-                  <p className="text-sm text-gray-600">Super Admins</p>
-                  <p className="text-xl font-bold text-purple-600">{stats.superAdmins}</p>
+                  <p className="text-sm text-gray-600">Miracle Admins</p>
+                  <p className="text-xl font-bold text-purple-600">{stats.miracleAdmins}</p>
                 </div>
                 <Shield className="w-4 h-4 text-purple-500" />
               </div>

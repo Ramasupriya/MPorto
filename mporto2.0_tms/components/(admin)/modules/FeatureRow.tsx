@@ -96,10 +96,9 @@ export function FeatureRow({
           <div className="col-span-2">
             <div className="flex items-center gap-2">
               <Switch
-                checked={feature.status === "Active"}
-                onCheckedChange={handleToggleStatus}
-                size="sm"
-              />
+checked={feature.status === "Active"}
+onCheckedChange={handleToggleStatus}
+/>
               <Badge
                 variant={feature.status === "Active" ? "default" : "secondary"}
                 className={`text-xs ${feature.status === "Active" ? "bg-green-100 text-green-800" : ""}`}

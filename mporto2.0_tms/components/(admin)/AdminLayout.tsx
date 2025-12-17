@@ -15,7 +15,7 @@ const sectionToPath: Record<AdminSection, string> = {
   modules: "/modules",
   plans: "/plans",
   admin_users: "/admin_users",
-  // roles: "/roles",
+  roles: "/roles",
   audit_logs: "/audit_logs",
 };
 
@@ -25,7 +25,7 @@ const pathToSection: Record<string, AdminSection> = {
   "/modules": "modules",
   "/plans": "plans",
   "/admin_users": "admin_users",
-  // "/roles": "roles",
+  "/roles": "roles",
   "/audit_logs": "audit_logs",
 };
 
@@ -45,7 +45,7 @@ export function AdminLayout({ children }: AdminLayoutProps) {
     if (path.startsWith("/modules")) return "modules";
     if (path.startsWith("/plans")) return "plans";
     if (path.startsWith("/admin_users")) return "admin_users";
-    // if (path.startsWith("/roles")) return "roles";
+    if (path.startsWith("/roles")) return "roles";
     if (path.startsWith("/audit_logs")) return "audit_logs";
 
     return "dashboard";

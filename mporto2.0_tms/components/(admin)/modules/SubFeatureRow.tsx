@@ -63,10 +63,9 @@ export function SubFeatureRow({ subFeature, onToggleStatus }: SubFeatureRowProps
           <div className="col-span-2">
             <div className="flex items-center gap-2">
               <Switch
-                checked={subFeature.status === "Active"}
-                onCheckedChange={handleToggleStatus}
-                size="sm"
-              />
+checked={subFeature.status === "Active"}
+onCheckedChange={handleToggleStatus}
+/>
               <Badge
                 variant={subFeature.status === "Active" ? "default" : "secondary"}
                 className={`text-xs ${subFeature.status === "Active" ? "bg-green-100 text-green-800" : ""}`}

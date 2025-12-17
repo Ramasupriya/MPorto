@@ -21,7 +21,7 @@ export type AdminSection =
   | "modules"
   | "plans"
   | "admin_users"
-  // | "roles"
+  | "roles"
   | "audit_logs";
 
 interface NavItem {
@@ -36,7 +36,7 @@ const navItems: NavItem[] = [
   { id: "modules", label: "Modules", icon: Puzzle },
   { id: "plans", label: "Plans", icon: CreditCard },
   { id: "admin_users", label: "Admin Users", icon: UserCog },
-  // { id: "roles", label: "Roles", icon: Shield },
+  { id: "roles", label: "Roles", icon: Shield },
   { id: "audit_logs", label: "Audit Logs", icon: FileText },
 ];
 

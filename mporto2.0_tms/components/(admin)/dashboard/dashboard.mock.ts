@@ -92,9 +92,20 @@ export const mockRecentActivity: RecentActivity[] = [
   },
 ];
 
+// Mock time-series data for tenant growth chart
+export const mockTenantGrowthData = [
+  { month: 'Jul', tenants: 35, growth: 5.2 },
+  { month: 'Aug', tenants: 38, growth: 8.6 },
+  { month: 'Sep', tenants: 41, growth: 7.9 },
+  { month: 'Oct', tenants: 39, growth: -4.9 },
+  { month: 'Nov', tenants: 44, growth: 12.8 },
+  { month: 'Dec', tenants: 47, growth: 6.8 },
+];
+
 export const mockDashboardData: DashboardData = {
   stats: mockDashboardStats,
   tenantsByPlan: mockTenantsByPlan,
   recentTenants: mockRecentTenants,
   recentActivity: mockRecentActivity,
+  tenantGrowthData: mockTenantGrowthData,
 };

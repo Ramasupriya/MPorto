@@ -22,7 +22,7 @@ export function CreateAdminUserCard({ onSubmit, onCancel }: CreateAdminUserCardP
   const [formData, setFormData] = useState<CreateAdminUserFormData>({
     displayName: "",
     email: "",
-    role: "Manager",
+    role: "Miracle Admin",
     tenant: undefined,
     status: "Active",
     accessMethod: "invite",
@@ -44,9 +44,9 @@ export function CreateAdminUserCard({ onSubmit, onCancel }: CreateAdminUserCardP
       }));
   }, []);
 
-  // Reset tenant when role changes to Super Admin
+  // Reset tenant when role changes to Miracle Admin
   useEffect(() => {
-    if (formData.role === "Super Admin") {
+    if (formData.role === "Miracle Admin") {
       setFormData(prev => ({ ...prev, tenant: undefined }));
     }
   }, [formData.role]);
@@ -105,7 +105,7 @@ export function CreateAdminUserCard({ onSubmit, onCancel }: CreateAdminUserCardP
     }
 
     // Role-specific validation
-    if (formData.role !== "Super Admin" && !formData.tenant) {
+    if (formData.role !== "Miracle Admin" && !formData.tenant) {
       newErrors.tenant = "Tenant assignment is required for this role";
     }
 
@@ -123,7 +123,7 @@ export function CreateAdminUserCard({ onSubmit, onCancel }: CreateAdminUserCardP
   };
 
   // Check if tenant assignment is required
-  const isTenantRequired = formData.role !== "Super Admin";
+  const isTenantRequired = formData.role !== "Miracle Admin";
 
   // Form is valid when required fields are filled
   const isFormValid = formData.displayName.trim() &&
@@ -225,7 +225,7 @@ export function CreateAdminUserCard({ onSubmit, onCancel }: CreateAdminUserCardP
                       <SelectValue placeholder="Select a role" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="Super Admin">Super Admin</SelectItem>
+                      <SelectItem value="Miracle Admin">Miracle Admin</SelectItem>
                       <SelectItem value="Tenant Admin">Tenant Admin</SelectItem>
                       <SelectItem value="Manager">Manager</SelectItem>
                     </SelectContent>

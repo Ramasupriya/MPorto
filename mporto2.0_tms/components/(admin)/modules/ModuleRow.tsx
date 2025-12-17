@@ -97,10 +97,9 @@ export function ModuleRow({
           <div className="col-span-2">
             <div className="flex items-center gap-2">
               <Switch
-                checked={module.status === "Active"}
-                onCheckedChange={handleToggleStatus}
-                size="sm"
-              />
+checked={module.status === "Active"}
+onCheckedChange={handleToggleStatus}
+/>
               <Badge
                 variant={module.status === "Active" ? "default" : "secondary"}
                 className={module.status === "Active" ? "bg-green-100 text-green-800" : ""}
