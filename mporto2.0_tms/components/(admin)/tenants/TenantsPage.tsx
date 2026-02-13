@@ -9,6 +9,7 @@ import { TenantTable } from "./TenantTable";
 import { CreateTenantCard } from "./CreateTenantCard";
 import { mockTenants } from "./tenant.mock";
 import { Tenant, TenantFilters as TenantFiltersType, CreateTenantFormData } from "./tenant.types";
+import { useRouter } from "next/navigation";
 
 export function TenantsPage() {
   const [filters, setFilters] = useState<TenantFiltersType>({
@@ -18,6 +19,7 @@ export function TenantsPage() {
   });
 
   const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false);
+  const router = useRouter();
 
   // Filter tenants based on search and filters
   const filteredTenants = useMemo(() => {
@@ -40,10 +42,9 @@ export function TenantsPage() {
     // For now, we'll just log the data
   };
 
-  const handleViewTenant = (tenant: Tenant) => {
-    console.log("View tenant:", tenant);
-    // Navigate to tenant details page
-  };
+ const handleViewTenant = (tenant: Tenant) => {
+  router.push(`/tenants/${tenant.id}`);
+};
 
   const handleEditTenant = (tenant: Tenant) => {
     console.log("Edit tenant:", tenant);

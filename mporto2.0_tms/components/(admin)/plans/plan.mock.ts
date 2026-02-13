@@ -13,7 +13,7 @@ export const mockPlans: Plan[] = [
   },
   {
     id: "plan-002",
-    name: "Professional Suite",
+    name: "Standard Suite",
     description: "Complete business solution with advanced analytics and automation",
     status: "Active",
     includedModules: 8,
@@ -23,7 +23,7 @@ export const mockPlans: Plan[] = [
   },
   {
     id: "plan-003",
-    name: "Enterprise Platform",
+    name: "Premium  Platform",
     description: "Full enterprise-grade solution with all modules and premium support",
     status: "Active",
     includedModules: 10,
@@ -126,10 +126,10 @@ export const pricingPlans: PricingPlan[] = [
     description: "Free 14-day trial"
   },
   {
-    id: "professional",
-    name: "Professional",
+    id: "standard",
+    name: "Standard",
     tagline: "For growing businesses",
-    type: "professional",
+    type: "standard",
     monthlyPrice: 79,
     yearlyPrice: 790,
     features: [
@@ -151,10 +151,10 @@ export const pricingPlans: PricingPlan[] = [
     description: "Most popular for teams"
   },
   {
-    id: "enterprise",
-    name: "Enterprise",
+    id: "premium ",
+    name: "Premium",
     tagline: "For large organizations",
-    type: "enterprise",
+    type: "premium ",
     monthlyPrice: 199,
     yearlyPrice: 1990,
     features: [

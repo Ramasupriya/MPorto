@@ -45,6 +45,9 @@ export interface DataTableProps<T> {
   onFilterChange?: (filter: string) => void;
   emptyMessage?: string;
   className?: string;
+  toolbarRight?: React.ReactNode;
+  rightActions?: React.ReactNode;
+  
 }
 
 export function DataTable<T extends Record<string, any>>({
@@ -55,6 +58,7 @@ export function DataTable<T extends Record<string, any>>({
   onFilterChange,
   emptyMessage = "No data found",
   className,
+  toolbarRight,
 }: DataTableProps<T>) {
   const [searchTerm, setSearchTerm] = useState("");
   const [sortColumn, setSortColumn] = useState<keyof T | null>(null);
@@ -120,21 +124,23 @@ export function DataTable<T extends Record<string, any>>({
     if (sortDirection === "desc") return <ChevronDown className="w-4 h-4" />;
     return <ArrowUpDown className="w-4 h-4" />;
   };
-
+const MotionTableRow = motion(TableRow);
   return (
     <Card className={className}>
       {/* Header with search and filters */}
       <div className="p-6 border-b border-gray-200">
         <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center justify-between">
-          <div className="relative flex-1 max-w-md">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
-            <Input
-              placeholder={searchPlaceholder}
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="pl-10"
-            />
-          </div>
+           <div className="relative max-w-md w-full">
+    <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4" />
+    <Input
+      placeholder={searchPlaceholder}
+      value={searchTerm}
+      onChange={(e) => setSearchTerm(e.target.value)}
+      className="pl-10"
+    />
+  </div>
+      {toolbarRight}
+
 
           {filterOptions && (
             <div className="flex items-center gap-2">
@@ -203,27 +209,29 @@ export function DataTable<T extends Record<string, any>>({
                 </TableCell>
               </TableRow>
             ) : (
-              processedData.map((item, index) => (
-                <motion.tr
-                  key={index}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: index * 0.02 }}
-                  className="border-b border-gray-100 hover:bg-gray-50/50 transition-colors"
-                >
-                  {columns.map((column) => (
-                    <TableCell
-                      key={String(column.key)}
-                      className={column.className}
-                    >
-                      {column.render
-                        ? column.render(item[column.key], item)
-                        : String(item[column.key] || "")
-                      }
-                    </TableCell>
-                  ))}
-                </motion.tr>
-              ))
+           processedData.map((item, index) => (
+  <MotionTableRow
+    key={index}
+    initial={{ opacity: 0, y: 6 }}
+    animate={{ opacity: 1, y: 0 }}
+    transition={{ delay: index * 0.02 }}
+    className="border-b border-gray-100 hover:bg-gray-50/50 transition-colors"
+  >
+    {columns.map((column) => (
+      <TableCell
+        key={String(column.key)}
+        className={column.className}
+      >
+        {column.render
+          ? column.render(item[column.key], item)
+          : String(item[column.key] ?? "")
+        }
+      </TableCell>
+    ))}
+  </MotionTableRow>
+))
+
+         
             )}
           </TableBody>
         </Table>

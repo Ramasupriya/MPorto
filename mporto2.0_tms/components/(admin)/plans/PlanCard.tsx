@@ -36,9 +36,9 @@ export function PlanCard({ plan, billingCycle, onCtaClick, isHovered = false, on
     switch (plan.type) {
       case 'basic':
         return <Star className="w-5 h-5 text-blue-600" />;
-      case 'professional':
+      case 'standard':
         return <Zap className="w-5 h-5 text-purple-600" />;
-      case 'enterprise':
+      case 'premium ':
         return <Crown className="w-5 h-5 text-yellow-600" />;
       default:
         return <Star className="w-5 h-5 text-gray-600" />;
@@ -50,7 +50,7 @@ export function PlanCard({ plan, billingCycle, onCtaClick, isHovered = false, on
       className="relative"
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, delay: plan.type === 'basic' ? 0 : plan.type === 'professional' ? 0.1 : 0.2 }}
+      transition={{ duration: 0.5, delay: plan.type === 'basic' ? 0 : plan.type === 'standard' ? 0.1 : 0.2 }}
       onHoverStart={() => handleHoverChange(true)}
       onHoverEnd={() => handleHoverChange(false)}
       style={{ zIndex: hovered ? 10 : plan.popular ? 5 : 1 }}

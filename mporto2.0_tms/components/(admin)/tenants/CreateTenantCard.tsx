@@ -25,6 +25,23 @@ import {
   TenantPlan,
 } from "./tenant.types";
 
+/* -------------------- VALIDATION CONSTANTS -------------------- */
+const TENANT_KEY_REGEX = /^[A-Z0-9]{6,20}$/;
+const DOMAIN_REGEX =
+  /^(?!:\/\/)([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}$/;
+
+/* Mock existing data (replace with API later) */
+const existingTenantNames = [
+  "Financial Group",
+  "Digital Marketing",
+  "Cloud Services",
+];
+const existingTenantKeys = [
+  "FINGRP001",
+  "DIGMKT001",
+  "CLOUDSRV001",
+];
+
 const timezones = [
   "America/New_York",
   "America/Los_Angeles",
@@ -49,9 +66,50 @@ export function CreateTenantCard({
     plan: "Basic",
   });
 
+  const [errors, setErrors] = useState<Record<string, string>>(
+    {}
+  );
+
+  const validateForm = () => {
+    const newErrors: Record<string, string> = {};
+
+    if (
+      existingTenantNames.some(
+        (name) =>
+          name.toLowerCase() ===
+          formData.name.trim().toLowerCase()
+      )
+    ) {
+      newErrors.name = "Tenant name already exists.";
+    }
+
+    if (!TENANT_KEY_REGEX.test(formData.key)) {
+      newErrors.key = "Invalid key format.";
+    } else if (
+      existingTenantKeys.includes(
+        formData.key.toUpperCase()
+      )
+    ) {
+      newErrors.key = "Tenant key already exists.";
+    }
+
+    if (!DOMAIN_REGEX.test(formData.primaryDomain)) {
+      newErrors.primaryDomain = "Invalid domain.";
+    }
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    onSubmit(formData);
+    if (!validateForm()) return;
+
+    onSubmit({
+      ...formData,
+      key: formData.key.toUpperCase(),
+    });
+
     setFormData({
       name: "",
       key: "",
@@ -59,6 +117,8 @@ export function CreateTenantCard({
       timezone: "America/New_York",
       plan: "Basic",
     });
+
+    setErrors({});
     onClose();
   };
 
@@ -73,59 +133,86 @@ export function CreateTenantCard({
     <Dialog open={isOpen} onOpenChange={onClose}>
       <AnimatePresence>
         {isOpen && (
-          <DialogContent className="
-  sm:max-w-[500px]
-  max-h-[85vh]
-  overflow-y-auto
-  rounded-3xl
-  shadow-2xl
-">
-
+          <DialogContent
+            className="
+              sm:max-w-[600px]
+              max-h-[90vh]
+              overflow-y-auto
+              rounded-3xl
+              px-8
+              py-6
+              shadow-2xl
+            "
+          >
             <motion.div
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.96 }}
-              transition={{ duration: 0.2 }}
+              transition={{ duration: 0.25 }}
             >
-              <DialogHeader>
+              <DialogHeader className="pb-4">
                 <div className="flex items-center gap-3">
-                  {/* <div className="p-2 bg-blue-100 rounded-lg">
+                  <div className="p-3 rounded-xl bg-blue-100">
                     <Plus className="h-6 w-6 text-blue-600" />
-                  </div> */}
-                  <DialogTitle className="text-xl font-semibold">
+                  </div>
+                  <DialogTitle className="text-2xl font-semibold">
                     Create New Tenant
                   </DialogTitle>
                 </div>
               </DialogHeader>
 
-              <form onSubmit={handleSubmit} className="space-y-4 py-4">
+              <form
+                onSubmit={handleSubmit}
+                className="space-y-2"
+              >
                 {/* Tenant Name */}
                 <div className="space-y-2">
-                  <label className="text-sm font-medium">Tenant Name</label>
+                  <label className="text-sm font-medium">
+                    Tenant Name
+                  </label>
                   <Input
                     value={formData.name}
                     onChange={(e) =>
-                      handleInputChange("name", e.target.value)
+                      handleInputChange(
+                        "name",
+                        e.target.value
+                      )
                     }
-                    placeholder="Enter tenant name"
                     required
                   />
+                  {errors.name && (
+                    <p className="text-sm text-red-500">
+                      {errors.name}
+                    </p>
+                  )}
                 </div>
 
                 {/* Tenant Key */}
                 <div className="space-y-2">
-                  <label className="text-sm font-medium">Tenant Key</label>
+                  <label className="text-sm font-medium">
+                    Tenant Key
+                  </label>
                   <Input
                     value={formData.key}
                     onChange={(e) =>
-                      handleInputChange("key", e.target.value)
+                      handleInputChange(
+                        "key",
+                        e.target.value
+                          .toUpperCase()
+                          .replace(/[^A-Z0-9]/g, "")
+                      )
                     }
-                    placeholder="Enter unique tenant key"
+                    placeholder="Alphanumeric only"
                     required
                   />
+                  {errors.key && (
+                    <p className="text-sm text-red-500">
+                      {errors.key}
+                    </p>
+                  )}
                 </div>
 
-                {/* Domain */}
+                {/* Primary Domain */}
                 <div className="space-y-2">
                   <label className="text-sm font-medium">
                     Primary Domain
@@ -133,110 +220,124 @@ export function CreateTenantCard({
                   <Input
                     value={formData.primaryDomain}
                     onChange={(e) =>
-                      handleInputChange("primaryDomain", e.target.value)
+                      handleInputChange(
+                        "primaryDomain",
+                        e.target.value
+                      )
                     }
-                    placeholder="example.com"
                     required
                   />
+                  {errors.primaryDomain && (
+                    <p className="text-sm text-red-500">
+                      {errors.primaryDomain}
+                    </p>
+                  )}
                 </div>
 
-                {/* Timezone */}
-                <div className="space-y-2">
-                  <label className="text-sm font-medium">Timezone</label>
-                  <Select
-                    value={formData.timezone}
-                    onValueChange={(value) =>
-                      handleInputChange("timezone", value)
-                    }
-                  >
-                    <SelectTrigger className="h-11 rounded-lg">
-                      <SelectValue />
-                    </SelectTrigger>
+{/* Timezone */}
+<div className="space-y-2">
+  <label className="text-sm font-medium">
+    Timezone
+  </label>
 
-                    <SelectContent
-  side="bottom"
-  align="start"
-  sideOffset={8}
-  className="
-    z-[500]
-    max-h-[200px]
-    overflow-y-auto
-    rounded-xl
-    border
-    bg-background
-    shadow-lg
-  "
->
-  {timezones.map((tz) => (
-    <SelectItem
-      key={tz}
-      value={tz}
-      className="h-10 cursor-pointer"
+  <Select
+    value={formData.timezone}
+    onValueChange={(value) =>
+      handleInputChange("timezone", value)
+    }
+  >
+    <SelectTrigger className="h-11 rounded-lg">
+      <SelectValue />
+    </SelectTrigger>
+
+    <SelectContent
+      side="bottom"
+      align="start"
+      sideOffset={8}
+      className="
+        z-[500]
+        max-h-[200px]
+        overflow-y-auto
+        rounded-xl
+        border
+        bg-background
+        shadow-lg
+      "
     >
-      <div className="flex items-center gap-2">
-        <Globe className="h-4 w-4 text-muted-foreground" />
-        <span className="text-sm">{tz}</span>
-      </div>
-    </SelectItem>
-  ))}
-</SelectContent>
+      {timezones.map((tz) => (
+        <SelectItem
+          key={tz}
+          value={tz}
+          className="h-10 cursor-pointer"
+        >
+          <div className="flex items-center gap-2">
+            <Globe className="h-4 w-4 text-muted-foreground" />
+            <span className="text-sm">
+              {tz}
+            </span>
+          </div>
+        </SelectItem>
+      ))}
+    </SelectContent>
+  </Select>
+</div>
 
-                  </Select>
-                </div>
 
                 {/* Plan */}
-                <div className="space-y-2">
-                  <label className="text-sm font-medium">Plan</label>
-                  <Select
-                    value={formData.plan}
-                    onValueChange={(value: TenantPlan) =>
-                      handleInputChange("plan", value)
-                    }
-                  >
-                    <SelectTrigger className="h-11 rounded-lg">
-                      <SelectValue />
-                    </SelectTrigger>
+<div className="space-y-2">
+  <label className="text-sm font-medium">
+    Plan
+  </label>
 
-                    <SelectContent
-  side="bottom"
-  align="start"
-  sideOffset={8}
-  className="
-    z-[500]
-    max-h-[160px]
-    overflow-y-auto
-    rounded-xl
-    border
-    bg-background
-    shadow-lg
-  "
->
-  <SelectItem value="Basic" className="h-11">
-    <div className="flex items-center gap-3">
-      <Square className="h-4 w-4 text-muted-foreground" />
-      <span>Basic</span>
-    </div>
-  </SelectItem>
+  <Select
+    value={formData.plan}
+    onValueChange={(value: TenantPlan) =>
+      handleInputChange("plan", value)
+    }
+  >
+    <SelectTrigger className="h-11 rounded-lg">
+      <SelectValue />
+    </SelectTrigger>
 
-  <SelectItem value="Professional" className="h-11">
-    <div className="flex items-center gap-3">
-      <Layers className="h-4 w-4 text-blue-600" />
-      <span>Professional</span>
-    </div>
-  </SelectItem>
+    <SelectContent
+      side="bottom"
+      align="start"
+      sideOffset={8}
+      className="
+        z-[500]
+        max-h-[160px]
+        overflow-y-auto
+        rounded-xl
+        border
+        bg-background
+        shadow-lg
+      "
+    >
+      <SelectItem value="Basic" className="h-11">
+        <div className="flex items-center gap-3">
+          <Square className="h-4 w-4 text-muted-foreground" />
+          <span>Basic</span>
+        </div>
+      </SelectItem>
 
-  <SelectItem value="Enterprise" className="h-11">
-    <div className="flex items-center gap-3">
-      <Crown className="h-4 w-4 text-purple-600" />
-      <span>Enterprise</span>
-    </div>
-  </SelectItem>
-</SelectContent>
+      <SelectItem value="Standard" className="h-11">
+        <div className="flex items-center gap-3">
+          <Layers className="h-4 w-4 text-blue-600" />
+          <span>Standard</span>
+        </div>
+      </SelectItem>
 
-                  </Select>
-                </div>
+      <SelectItem value="Premium " className="h-11">
+        <div className="flex items-center gap-3">
+          <Crown className="h-4 w-4 text-purple-600" />
+          <span>Premium </span>
+        </div>
+      </SelectItem>
+    </SelectContent>
+  </Select>
+</div>
 
-                <DialogFooter className="pt-4">
+                <DialogFooter className="pt-6">
                   <Button
                     type="button"
                     variant="outline"
@@ -244,13 +345,12 @@ export function CreateTenantCard({
                   >
                     Cancel
                   </Button>
-                <Button
-  type="submit"
-  className="h-10 px-8 text-sm font-medium rounded-lg"
->
-  Save
-</Button>
-
+                  <Button
+                    type="submit"
+                    className="h-11 px-10 rounded-xl"
+                  >
+                    Save
+                  </Button>
                 </DialogFooter>
               </form>
             </motion.div>

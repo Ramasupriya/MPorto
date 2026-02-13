@@ -106,17 +106,17 @@ export function TenantFilters({ filters, onFiltersChange }: TenantFiltersProps) 
               </div>
             </SelectItem>
 
-            <SelectItem value="Professional">
+            <SelectItem value="Standard">
               <div className="flex items-center gap-2">
                 <Layers className="h-3 w-3 text-blue-600" />
-                Professional
+                Standard
               </div>
             </SelectItem>
 
-            <SelectItem value="Enterprise">
+            <SelectItem value="Premium ">
               <div className="flex items-center gap-2">
                 <Crown className="h-3 w-3 text-purple-600" />
-                Enterprise
+                Premium 
               </div>
             </SelectItem>
           </SelectContent>
