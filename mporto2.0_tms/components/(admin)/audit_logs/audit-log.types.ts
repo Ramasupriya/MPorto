@@ -77,3 +77,5 @@ export interface AuditLogFiltersProps {
   filters: AuditLogFilters;
   onFiltersChange: (filters: AuditLogFilters) => void;
 }
+
+

@@ -1,5 +1,5 @@
 export type TenantStatus = 'Active' | 'Suspended' | 'Terminated';
-export type TenantPlan = 'Basic' | 'Professional' | 'Enterprise';
+export type TenantPlan = 'Basic' | 'Standard' | 'Premium ';
 
 export interface Tenant {
   id: string;

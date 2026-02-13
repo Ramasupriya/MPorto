@@ -9,15 +9,13 @@
     "lint": "eslint"
   },
   "dependencies": {
-<<<<<<< HEAD
     "@radix-ui/react-checkbox": "^1.3.3",
-=======
->>>>>>> f3fde948ddfd9dd9b41225189fe23457b119e607
     "@radix-ui/react-collapsible": "^1.1.12",
     "@radix-ui/react-dialog": "^1.1.15",
     "@radix-ui/react-dropdown-menu": "^2.1.6",
     "@radix-ui/react-label": "^2.1.8",
     "@radix-ui/react-select": "^2.2.6",
+    "@radix-ui/react-separator": "^1.1.8",
     "@radix-ui/react-switch": "^1.2.6",
     "@radix-ui/react-tabs": "^1.1.3",
     "@radix-ui/react-tooltip": "^1.1.8",
@@ -25,32 +23,19 @@
     "clsx": "^2.1.1",
     "framer-motion": "^12.23.26",
     "lucide-react": "^0.561.0",
-<<<<<<< HEAD
-    "next": "16.0.10",
-    "react": "19.2.1",
-    "react-dom": "19.2.1",
-    "recharts": "^3.6.0",
-=======
     "next": "14.2.5",
     "react": "18.2.0",
     "react-dom": "18.2.0",
->>>>>>> f3fde948ddfd9dd9b41225189fe23457b119e607
+    "recharts": "^3.6.0",
     "tailwind-merge": "^3.4.0"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
-<<<<<<< HEAD
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "eslint": "^9",
-    "eslint-config-next": "16.0.10",
-=======
     "@types/react": "^18",
     "@types/react-dom": "^18",
     "eslint": "^8",
     "eslint-config-next": "14.2.5",
->>>>>>> f3fde948ddfd9dd9b41225189fe23457b119e607
     "tailwindcss": "^4",
     "typescript": "^5"
   }

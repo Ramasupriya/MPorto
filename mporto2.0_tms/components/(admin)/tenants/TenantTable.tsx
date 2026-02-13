@@ -93,8 +93,8 @@ export function TenantTable({ tenants, onView, onEdit, onSuspend, onDelete }: Te
             {/* Plan */}
             <div className="flex items-center">
               <span className={`text-sm font-medium ${
-                tenant.plan === 'Enterprise' ? 'text-purple-600' :
-                tenant.plan === 'Professional' ? 'text-blue-600' :
+                tenant.plan === 'Premium ' ? 'text-purple-600' :
+                tenant.plan === 'Standard' ? 'text-blue-600' :
                 'text-gray-600'
               }`}>
                 {tenant.plan}

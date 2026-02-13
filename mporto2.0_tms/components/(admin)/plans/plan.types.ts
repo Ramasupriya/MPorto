@@ -1,7 +1,7 @@
 export type PlanStatus = 'Active' | 'Inactive' | 'Draft';
 export type PricingTier = 'Basic' | 'Business' | 'Enterprise' | 'Custom';
 export type BillingCycle = 'monthly' | 'yearly';
-export type PlanType = 'basic' | 'professional' | 'enterprise';
+export type PlanType = 'basic' | 'standard' | 'premium ';
 
 export interface Plan {
   id: string;
