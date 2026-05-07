@@ -1,6 +1,9 @@
+
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import ReactQueryProvider from "@/app/providers/ReactQueryProvider";
+
 
 const inter = Inter({
   subsets: ["latin"],
@@ -17,17 +20,14 @@ export const metadata: Metadata = {
   description: "MPorto 2.0 TMS Admin",
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body
-        className={`${inter.variable} ${jetbrainsMono.variable} antialiased`}
-      >
-        {children}
+      <body>
+        <ReactQueryProvider>
+          {children}
+  
+        </ReactQueryProvider>
       </body>
     </html>
   );

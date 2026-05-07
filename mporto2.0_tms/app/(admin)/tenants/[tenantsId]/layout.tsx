@@ -20,10 +20,8 @@ const tabConfig = [
   { label: "Overview", path: "", icon: Building2 },
   { label: "Addresses", path: "address", icon: MapPin },
   { label: "Contacts", path: "contacts", icon: Users },
-  { label: "Domains", path: "domains", icon: Globe },
   { label: "Modules", path: "modules", icon: Package },
   { label: "Configuration", path: "configuration", icon: Settings },
-  { label: "Audit", path: "audit", icon: ShieldCheck },
 ]
 
 export default function TenantLayout({
@@ -43,34 +41,37 @@ export default function TenantLayout({
   return (
     <div className="space-y-8">
       {/* ================= HERO HEADER ================= */}
-      <div className="relative overflow-hidden rounded-3xl border bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 p-6 text-white shadow-xl">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(255,255,255,0.08),transparent_60%)]" />
+      <div className="rounded-3xl border bg-white p-6 shadow-sm">
 
-        <div className="relative flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
-          <div className="flex items-start gap-4">
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => router.push("/tenants")}
-              className="rounded-full text-white hover:bg-white/10"
-            >
-              <ArrowLeft />
-            </Button>
+       
 
-            <div>
-              <h1 className="text-2xl font-semibold tracking-tight">
-                Tenant Details
-              </h1>
-              <p className="mt-1 text-sm text-slate-300">
-                Manage configuration, domains, and access
-              </p>
-            </div>
-          </div>
+        {/* ================= HEADER ================= */}
+<div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+  <div className="flex items-start gap-4">
+    <Button
+      variant="ghost"
+      size="icon"
+      onClick={() => router.push("/tenants")}
+      className="rounded-full text-slate-600 hover:bg-slate-100"
+    >
+      <ArrowLeft />
+    </Button>
 
-          <Badge className="w-fit bg-emerald-500/20 px-3 py-1 text-emerald-400">
-            Active Tenant
-          </Badge>
-        </div>
+    <div>
+      <h1 className="text-2xl font-semibold tracking-tight text-slate-900">
+        Tenant Details
+      </h1>
+      <p className="mt-1 text-sm text-slate-500">
+        Manage configuration, domains, and access
+      </p>
+    </div>
+  </div>
+
+  <Badge className="w-fit bg-emerald-600 px-3 py-1 text-white pointer-events-none">
+    Active Tenant
+  </Badge>
+</div>
+
       </div>
 
       {/* ================= TABS ================= */}
@@ -84,7 +85,7 @@ export default function TenantLayout({
           )
         }
       >
-        <TabsList className="flex w-full gap-6 border-b bg-transparent p-0">
+        <TabsList className="flex w-full gap-9 border-b bg-transparent p-0">
           {tabConfig.map(({ label, path, icon: Icon }) => (
             <TabsTrigger
               key={path}

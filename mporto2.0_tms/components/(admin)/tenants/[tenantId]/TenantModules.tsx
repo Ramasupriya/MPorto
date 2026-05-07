@@ -12,7 +12,6 @@ import {
 
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { Switch } from "@/components/ui/switch"
 import { Separator } from "@/components/ui/separator"
 import { Button } from "@/components/ui/button"
 import { useState } from "react"
@@ -45,13 +44,13 @@ function ModuleCard({
             </div>
           </div>
 
-          <div className="flex items-center gap-4">
-            <Switch defaultChecked={enabled} />
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => setOpen(!open)}
-            >
+          <div>
+  <Button
+    variant="ghost"
+    size="icon"
+    onClick={() => setOpen(!open)}
+  >
+
               <ChevronDown
                 className={`transition ${open ? "rotate-180" : ""}`}
               />
@@ -73,8 +72,9 @@ function ModuleCard({
               {features.map((f: any) => (
                 <div
                   key={f.name}
-                  className="flex items-center justify-between rounded-xl px-4 py-3 hover:bg-slate-50"
-                >
+       className="rounded-xl px-4 py-3 hover:bg-slate-50">
+
+                
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
                       <span className="text-sm font-medium">{f.name}</span>
@@ -96,7 +96,7 @@ function ModuleCard({
                     <p className="text-xs text-slate-500">{f.desc}</p>
                   </div>
 
-                  <Switch defaultChecked={f.enabled} />
+                
                 </div>
               ))}
             </motion.div>

@@ -14,9 +14,39 @@ import { useRouter } from "next/navigation"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { useParams } from "next/navigation"
+import { useTenants } from "@/lib/hooks/useTenant";
+import { useTenantById } from "@/lib/hooks/useTenant";
 
 export default function TenantInfo() {
   const router = useRouter()
+const params = useParams();
+const id = params?.tenantId as string;
+
+
+
+const { data: tenant, isLoading, isError } = useTenantById(id);
+
+
+
+
+const mapStatus = (status: string) => {
+  switch (status) {
+    case "ACTIVE": return "Active";
+    case "INACTIVE": return "Terminated";
+    default: return "Suspended";
+  }
+};
+
+
+if (isLoading) {
+  return <div className="p-6 text-gray-500">Loading tenant...</div>;
+}
+
+if (isError || !tenant) {
+  return <div className="p-6 text-red-500">Tenant not found</div>;
+}
+
 
   return (
     <motion.div
@@ -39,24 +69,21 @@ export default function TenantInfo() {
       <div>
         <div className="flex items-center gap-2">
           <h1 className="text-xl font-semibold tracking-tight">
-            Acme Corporation
-          </h1>
+  {tenant.tenantName}
+</h1>
 
-          <Badge
-            variant="secondary"
-            className="bg-emerald-500/10 text-emerald-600"
-          >
-            <CheckCircle2 size={12} className="mr-1" />
-            Active
-          </Badge>
+         <Badge className="bg-emerald-500/10 text-emerald-600">
+  <CheckCircle2 size={12} className="mr-1" />
+{mapStatus(tenant.status)}
+
+</Badge>
+
         </div>
 
-        <p className="mt-1 text-sm text-muted-foreground">
-          Tenant Key:
-          <span className="ml-1 font-medium text-slate-700">
-            acme_corp
-          </span>
-        </p>
+      <span className="ml-1 font-medium text-slate-700">
+  {tenant.tenantKey}
+</span>
+
       </div>
     </div>
 
@@ -89,10 +116,11 @@ export default function TenantInfo() {
         <h2 className="mb-6 text-lg font-semibold">Basic Information</h2>
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          <Info label="Tenant Name" value="Acme Corporation" />
-          <Info label="Primary Domain" value="acme.com" />
-          <Info label="Timezone" value="America / New York" />
-          <Info label="Plan" value="Enterprise" badge />
+         <Info label="Tenant Name" value={tenant.tenantName} />
+<Info label="Primary Domain" value={`${tenant.tenantKey}.example.com`} />
+<Info label="Timezone" value={tenant.timezone || "UTC"} />
+<Info label="Plan" value="Basic" badge />
+
         </div>
       </motion.div>
 
@@ -106,8 +134,21 @@ export default function TenantInfo() {
         <h2 className="mb-6 text-lg font-semibold">Metadata</h2>
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          <Info label="Created At" value="15 Jan 2024, 4:00 PM" />
-          <Info label="Last Updated" value="20 Nov 2024, 7:52 PM" />
+         <Info
+  label="Created At"
+  value={
+  tenant.createdAt
+    ? new Date(tenant.createdAt).toLocaleString()
+    : "-"
+}
+
+/>
+
+<Info
+  label="Last Updated"
+  value={new Date(tenant.updatedAt).toLocaleString()}
+/>
+
         </div>
       </motion.div>
 
@@ -119,29 +160,33 @@ export default function TenantInfo() {
         className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
       >
         <Stat
-          icon={<Globe />}
-          label="Domains"
-          value="3"
-          color="indigo"
-        />
-        <Stat
-          icon={<MapPin />}
-          label="Addresses"
-          value="2"
-          color="emerald"
-        />
-        <Stat
-          icon={<Users />}
-          label="Contacts"
-          value="4"
-          color="cyan"
-        />
-        <Stat
-          icon={<Package />}
-          label="Active Modules"
-          value="8"
-          color="orange"
-        />
+  icon={<Globe />}
+  label="Domains"
+  value="1" // or derive from API if exists
+  color="indigo"
+/>
+
+<Stat
+  icon={<MapPin />}
+  label="Addresses"
+  value={tenant.addresses?.length?.toString() || "0"}
+  color="emerald"
+/>
+
+<Stat
+  icon={<Users />}
+  label="Contacts"
+  value={tenant.contacts?.length?.toString() || "0"}
+  color="cyan"
+/>
+
+<Stat
+  icon={<Package />}
+  label="Active Modules"
+  value="0" // since API doesn't provide it
+  color="orange"
+/>
+
       </motion.div>
     </motion.div>
   )
